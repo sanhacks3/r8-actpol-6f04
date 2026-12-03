@@ -1,0 +1,14 @@
+name: multi
+on:
+  push:
+  workflow_dispatch:
+  repository_dispatch:
+  release:
+  deployment:
+  create:
+  label:
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "actor=${{ github.actor }} trig=${{ github.triggering_actor }} ev=${{ github.event_name }}"
